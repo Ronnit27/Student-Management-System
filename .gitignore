@@ -1,42 +1,126 @@
-HELP.md
-target/
-.mvn/wrapper/maven-wrapper.jar
-!**/src/main/**/target/
-!**/src/test/**/target/
+# Student Management System
 
-### STS ###
-.apt_generated
-.classpath
-.factorypath
-.project
-.settings
-.springBeans
-.sts4-cache
+A web-based Student Management System developed using Java, Spring Boot, MySQL, HTML, CSS, and JavaScript.
 
-### IntelliJ IDEA ###
-.idea
-*.iws
-*.iml
-*.ipr
+This project helps manage student records through a simple and user-friendly web interface.
 
-### NetBeans ###
-/nbproject/private/
-/nbbuild/
-/dist/
-/nbdist/
-/.nb-gradle/
-build/
-!**/src/main/**/build/
-!**/src/test/**/build/
+## Features
 
-### VS Code ###
-.vscode/
-# Environment files
-.env
-.env.*
+- Add new student records
+- View all students
+- Update student details
+- Delete student records
+- Store student data in MySQL database
+- REST API integration
+- User-friendly interface
 
-# VS Code settings
-.vscode/
+## Technologies Used
 
-# Maven build files
-target/
+| Technology | Purpose |
+|---|---|
+| Java | Backend Programming |
+| Spring Boot | Backend Framework |
+| Spring Data JPA | Database Operations |
+| MySQL | Database |
+| HTML | Web Structure |
+| CSS | Web Styling |
+| JavaScript | Frontend Functionality |
+| Maven | Project Management |
+| Git & GitHub | Version Control |
+
+## Project Structure
+
+```text
+Student-Management-System/
+│
+├── frontend/
+│   ├── index.html
+│   ├── style.css
+│   └── script.js
+│
+├── src/
+│   └── main/
+│       ├── java/studentmanagement/
+│       │   ├── Student.java
+│       │   ├── StudentController.java
+│       │   ├── StudentRepository.java
+│       │   └── StudentmanagementApplication.java
+│       │
+│       └── resources/
+│           └── application.properties
+│
+├── pom.xml
+├── mvnw
+├── mvnw.cmd
+└── README.md
+```
+
+## Prerequisites
+
+- Java JDK
+- MySQL Server
+- MySQL Workbench (optional)
+- Git
+
+## Installation and Setup
+
+1. Clone the repository:
+
+```bash
+git clone https://github.com/Ronnit27/Student-Management-System.git
+```
+
+2. Open the project folder.
+
+3. Create a MySQL database named:
+
+```sql
+CREATE DATABASE student_management;
+```
+
+4. Configure your database settings in `application.properties`.
+
+Set your database username and password using environment variables:
+
+```properties
+spring.datasource.url=jdbc:mysql://localhost:3306/student_management
+spring.datasource.username=${DB_USERNAME}
+spring.datasource.password=${DB_PASSWORD}
+```
+
+5. Set the environment variables before running the application.
+
+6. Start the Spring Boot application:
+
+```bash
+.\mvnw.cmd spring-boot:run
+```
+
+7. Open `frontend/index.html` in your browser.
+
+## REST API
+
+| Method | Endpoint | Description |
+|---|---|---|
+| GET | /students | Get all students |
+| POST | /students | Add a student |
+| PUT | /students/{id} | Update a student |
+| DELETE | /students/{id} | Delete a student |
+
+## Future Improvements
+
+- Student search functionality
+- User authentication and authorization
+- Dashboard with student statistics
+- Pagination and sorting
+- Responsive UI improvements
+
+## Developer
+
+**Ronnit Suman**
+
+GitHub: https://github.com/Ronnit27
+
+---
+
+This project was developed as an academic learning project to understand full-stack web application development using Java and Spring Boot.
